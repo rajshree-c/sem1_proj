@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Recommended Jobs Based on Your Resume</h2>
+
+    {% if results %}
+
+    <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Score (1-10)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for r in results %}
+            <tr>
+                <td>{{ r.job.title }}</td>
+                <td>{{ r.job.company_name }}</td>
+                <td>{{ r.job.location }}</td>
+
+                <td>
+                    <div class="progress">
+                        <div class="progress-bar bg-success"
+                             role="progressbar"
+                             style="width: {{ r.score|floatformat:0 }}0%;"
+                             aria-valuenow="{{ r.score }}"
+                             aria-valuemin="0"
+                             aria-valuemax="10">
+                            {{ r.score }}
+                        </div>
+                    </div>
+                </td>
+
+                <td>
+                    <a href="{% url 'jobapp:single-job' r.job.id %}" 
+                       class="btn btn-primary btn-sm">
+                        View Job
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+        <div class="alert alert-warning">
+            No matching jobs found. Try updating your resume.
+        </div>
+
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{% url 'jobapp:dashboard' %}" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

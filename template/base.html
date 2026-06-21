@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  {% include 'head.html' %}
+</head>
+
+<body>
+
+  {% include 'header.html' %}
+  {% include 'messages.html' %}
+
+  <!-- PAGE CONTENT WRAPPER (FIXES NAVBAR OVERLAP) -->
+  <div >
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  {% include 'footer.html' %}
+  {% include 'scripts.html' %}
+
+
+<script src="{% static 'js/sweet-alert.js' %}"></script>
+<script src="{% static 'js/sweet-alert-ajax.js' %}"></script>
+
+{% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

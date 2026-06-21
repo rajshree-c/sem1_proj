@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="margin-top:120px;">
+
+  <h3 style="margin-bottom:15px;">
+    Applicants for: {{ job.title }}
+  </h3>
+
+  <table style="
+      width:100%;
+      border-collapse:collapse;
+      border:1px solid #ddd;
+  ">
+    <tr style="background:#f1f3f5;">
+      <th style="padding:10px; text-align:left;">Name</th>
+      <th style="padding:10px; text-align:left;">Email</th>
+      <th style="padding:10px; text-align:left;">Applied On</th>
+      <th style="padding:10px; text-align:left;">Score</th>
+      <th style="padding:10px; text-align:left;">CV</th>
+    </tr>
+
+    {% for a in applicants %}
+    <tr style="transition:background 0.2s;"
+        onmouseover="this.style.background='#f8f9fa'"
+        onmouseout="this.style.background='white'">
+
+      <td style="padding:10px;">
+        {{ a.user.get_full_name|default:a.user.username }}
+      </td>
+
+      <td style="padding:10px;">
+        {{ a.user.email }}
+      </td>
+
+      <td style="padding:10px;">
+        {{ a.timestamp }}
+      </td>
+
+      <td style="padding:10px;">
+        <span style="color:{% if a.match_score > 4.5 %}#28a745{% else %}#dc3545{% endif %}; font-weight:600;">
+          {{ a.match_score|floatformat:2 }}
+        </span>
+      </td>
+      <td style="padding:10px;">
+        {% if a.resume %}
+          <a href="{{ a.resume.resume_file.url }}">See CV</a>
+        {% else %}
+          Not uploaded
+        {% endif %}
+      </td>
+
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" style="padding:12px; text-align:center;">
+        No applicants yet
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <br>
+
+  <a href="{% url 'jobapp:dashboard' %}"
+     style="
+       display:inline-block;
+       padding:8px 16px;
+       background:#007bff;
+       color:#fff;
+       text-decoration:none;
+       border-radius:4px;
+       transition:background 0.2s ease;
+     "
+     onmouseover="this.style.background='#0056b3'"
+     onmouseout="this.style.background='#007bff'">
+    ← Back to Dashboard
+  </a>
+
+</div>
+
+{% endblock %}
